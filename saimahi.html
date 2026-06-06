@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Sai Mahitha</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family: 'Poppins', sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#ffd6e7,#ffeef5);
+overflow-x:hidden;
+text-align:center;
+color:#ff4f8b;
+}
+
+.hero{
+padding:60px 20px;
+}
+
+h1{
+font-size:3rem;
+animation: glow 2s infinite alternate;
+}
+
+@keyframes glow{
+from{transform:scale(1);}
+to{transform:scale(1.05);}
+}
+
+.message{
+font-size:1.4rem;
+margin-top:20px;
+padding:15px;
+}
+
+.countdown{
+font-size:1.5rem;
+margin:25px;
+font-weight:bold;
+}
+
+.gallery{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(140px,1fr));
+gap:15px;
+padding:20px;
+}
+
+.photo{
+height:180px;
+background:white;
+border-radius:20px;
+display:flex;
+justify-content:center;
+align-items:center;
+font-size:18px;
+box-shadow:0 4px 12px rgba(0,0,0,0.1);
+}
+
+button{
+padding:12px 25px;
+border:none;
+border-radius:30px;
+background:#ff6fa5;
+color:white;
+font-size:18px;
+margin:20px;
+cursor:pointer;
+}
+
+.hearts{
+position:fixed;
+width:100%;
+height:100%;
+pointer-events:none;
+overflow:hidden;
+top:0;
+left:0;
+}
+
+.heart{
+position:absolute;
+color:pink;
+font-size:25px;
+animation: float 6s linear infinite;
+}
+
+@keyframes float{
+0%{
+transform:translateY(100vh);
+opacity:1;
+}
+100%{
+transform:translateY(-100px);
+opacity:0;
+}
+}
+
+footer{
+padding:30px;
+font-size:18px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="hero">
+<h1>🎂 Happy Birthday Sai Mahitha 🎂</h1>
+
+<p class="message">
+Many moooore happy returns of the day MAHI😘 💖✨
+</p>
+
+<div class="countdown" id="countdown"></div>
+
+<button onclick="window.open('https://mobcup.fm/ringtone/unakku-thaan-violin-instrumental-WfgaaxHy?utm_source=share&utm_medium=web&utm_name=list')">
+🎵 Play Your Song
+</button>
+</div>
+
+<h2>📸 Beautiful Memories</h2>
+
+<div class="gallery">
+<div class="photo">https://ibb.co/cccgCvSg</div>
+<div class="photo"> https://ibb.co/5WVBk8L5</div>
+<div class="photo"> https://ibb.co/QvBdmW5t</div>
+<div class="photo">https://ibb.co/ym07WHRQ</div>
+<div class="photo">https://ibb.co/RkLWp5cP</div>
+</div>
+
+<footer>
+💖 Wishing you happiness, smiles, success and lots of love forever 💖
+</footer>
+
+<div class="hearts"></div>
+
+<script>
+
+const targetDate = new Date("June 8, 2026 00:00:00").getTime();
+
+setInterval(()=>{
+const now = new Date().getTime();
+const distance = targetDate - now;
+
+const days = Math.floor(distance/(1000*60*60*24));
+const hours = Math.floor((distance%(1000*60*60*24))/(1000*60*60));
+const minutes = Math.floor((distance%(1000*60*60))/(1000*60));
+const seconds = Math.floor((distance%(1000*60))/1000);
+
+document.getElementById("countdown").innerHTML =
+"⏳ "+days+" Days "+hours+" Hours "+minutes+" Minutes "+seconds+" Seconds";
+},1000);
+
+function createHeart(){
+const heart=document.createElement("div");
+heart.classList.add("heart");
+heart.innerHTML="💖";
+heart.style.left=Math.random()*100+"%";
+heart.style.animationDuration=(Math.random()*3+3)+"s";
+document.querySelector(".hearts").appendChild(heart);
+
+setTimeout(()=>{
+heart.remove();
+},6000);
+}
+
+setInterval(createHeart,300);
+
+alert("🎉 Surprise! Happy Birthday Sai Mahitha 🎂💖");
+
+</script>
+
+</body>
+</html>
